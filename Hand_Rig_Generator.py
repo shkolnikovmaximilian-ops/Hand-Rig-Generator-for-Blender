@@ -178,3 +178,17 @@ for finger in fingers:
             spread.influence = amount
 
         fix_pole(obj, target_name, name + "_ik_03." + side, name + "_ik_02." + side, start, tip, up)
+
+        for number in ["01", "02", "03"]:
+            make_driver(arm, 'bones["' + name + "_fk_" + number + "." + side + '"].hide', obj, switch_name, "v > 0.5")
+            make_driver(arm, 'bones["' + name + "_ik_" + number + "." + side + '"].hide', obj, switch_name, "v <= 0.5")
+
+        make_driver(arm, 'bones["' + target_name + '"].hide', obj, switch_name, "v <= 0.5")
+        make_driver(arm, 'bones["' + pole_name + '"].hide', obj, switch_name, "v <= 0.5")
+
+    mch_coll.is_visible = False
+    def_coll.is_visible = False
+
+    bpy.ops.object.mode_set(mode='POSE')
+
+picked = []
