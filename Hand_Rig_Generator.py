@@ -106,3 +106,17 @@ for finger in fingers:
         make_bone(arm, name + "_switch." + side, switch, switch + Vector((0, 0.01, 0)), hand, ctrl_coll, z_up)
 
         saved.append([name, point0, point1, point3, up, finger[8]])
+
+        if name == "pinky":
+            master_head = point0
+            master_tail = point0 + (point1 - point0) * 1.8
+
+        master_name = "palm_master." + side
+        make_bone(arm, master_name, master_head, master_tail, hand, ctrl_coll, z_up)
+
+        bpy.ops.object.mode_set(mode='OBJECT')
+
+        master = obj.pose.bones[master_name]
+        master.rotation_mode = 'XYZ'
+        master.lock_location = (True, True, True)
+        master.lock_scale = (True, True, True)
