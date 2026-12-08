@@ -147,4 +147,34 @@ for finger in fingers:
         ik.pole_subtarget = pole_name
         ik.chain_count = 3
 
-        
+        for number in ["01", "02", "03"]:
+            def_name = name + "_" + number + "." + side
+            fk_name = name + "_fk_" + number + "." + side
+            ik_name = name + "_ik_" + number + "." + side
+
+            obj.pose.bones[fk_name].rotation_mode = 'XYZ'
+
+            con = obj.pose.bones[def_name].constraints.new('ARMATURE')
+            con.name = "Parent_Switch"
+            target_fk = con.targets.new()
+            target_fk.target = obj
+            target_fk.subtarget = fk_name
+            target_ik = con.targets.new()
+            target_ik.target = obj
+            target_ik.subtarget = ik_name
+
+            path = 'pose.bones["' + def_name + '"].constraints["Parent_Switch"]'
+            make_driver(obj, path + ".targets[0].weight", obj, switch_name, "1 - v")
+            make_driver(obj, path + ".targets[1].weight", obj, switch_name, "v")
+
+        if amount > 0:
+            spread = obj.pose.bones[name + "_spread." + side].constraints.new('COPY_ROTATION')
+            spread.name = "Palm_Spread"
+            spread.target = obj
+            spread.subtarget = master_name
+            spread.mix_mode = 'ADD'
+            spread.target_space = 'LOCAL'
+            spread.owner_space = 'LOCAL'
+            spread.influence = amount
+
+        fix_pole(obj, target_name, name + "_ik_03." + side, name + "_ik_02." + side, start, tip, up)
