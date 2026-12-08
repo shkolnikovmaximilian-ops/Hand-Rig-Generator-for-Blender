@@ -192,3 +192,38 @@ for finger in fingers:
     bpy.ops.object.mode_set(mode='POSE')
 
 picked = []
+
+def click_left():
+    picked.append("L")
+    window.accept()
+
+
+def click_right():
+    picked.append("R")
+    window.accept()
+
+
+app = QtWidgets.QApplication.instance()
+if app is None:
+    app = QtWidgets.QApplication([])
+
+window = QtWidgets.QDialog()
+window.setWindowTitle("Hand Rig Generator")
+window.setWindowFlag(QtCore.Qt.WindowStaysOnTopHint, True)
+
+main_layout = QtWidgets.QVBoxLayout(window)
+main_layout.addWidget(QtWidgets.QLabel("Hand Rig Generator"))
+
+button_layout = QtWidgets.QHBoxLayout()
+left_button = QtWidgets.QPushButton("Left")
+right_button = QtWidgets.QPushButton("Right")
+left_button.clicked.connect(click_left)
+right_button.clicked.connect(click_right)
+button_layout.addWidget(left_button)
+button_layout.addWidget(right_button)
+main_layout.addLayout(button_layout)
+
+window.exec()
+
+if len(picked) > 0:
+    make_hand(picked[0])
