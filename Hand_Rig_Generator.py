@@ -77,3 +77,32 @@ for finger in fingers:
 
         point1 = point1 + up * 0.004
         point2 = point2 + up * 0.003
+
+        spread_bone = make_bone(arm, name + "_spread." + side, point0, point1, hand, mch_coll, up)
+
+        def1 = make_bone(arm, name + "_01." + side, point0, point1, None, def_coll, up)
+        def2 = make_bone(arm, name + "_02." + side, point1, point2, None, def_coll, up)
+        def3 = make_bone(arm, name + "_03." + side, point2, point3, None, def_coll, up)
+        def1.use_deform = True
+        def2.use_deform = True
+        def3.use_deform = True
+
+        fk1 = make_bone(arm, name + "_fk_01." + side, point0, point1, spread_bone, fk_coll, up)
+        fk2 = make_bone(arm, name + "_fk_02." + side, point1, point2, fk1, fk_coll, up)
+        fk3 = make_bone(arm, name + "_fk_03." + side, point2, point3, fk2, fk_coll, up)
+        fk2.use_connect = True
+        fk3.use_connect = True
+
+        ik1 = make_bone(arm, name + "_ik_01." + side, point0, point1, spread_bone, ik_coll, up)
+        ik2 = make_bone(arm, name + "_ik_02." + side, point1, point2, ik1, ik_coll, up)
+        ik3 = make_bone(arm, name + "_ik_03." + side, point2, point3, ik2, ik_coll, up)
+        ik2.use_connect = True
+        ik3.use_connect = True
+
+        make_bone(arm, name + "_ik_target." + side, point3, point3 + Vector((0, 0.012, 0)), spread_bone, ctrl_coll, z_up)
+        pole = point1 + up * 0.05
+        make_bone(arm, name + "_ik_pole." + side, pole, pole + Vector((0, 0.01, 0)), spread_bone, ctrl_coll, z_up)
+        switch = point3 + Vector((0, 0.035, 0))
+        make_bone(arm, name + "_switch." + side, switch, switch + Vector((0, 0.01, 0)), hand, ctrl_coll, z_up)
+
+        saved.append([name, point0, point1, point3, up, finger[8]])
