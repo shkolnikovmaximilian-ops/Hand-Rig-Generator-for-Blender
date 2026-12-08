@@ -54,3 +54,26 @@ def make_hand(side):
     hand.use_deform = True
 
     saved = []
+
+for finger in fingers:
+        name = finger[0]
+        x = finger[1] * flip
+        y = finger[2]
+        dir_x = finger[3]
+        dir_y = finger[4]
+        direction = Vector((dir_x * flip, dir_y, 0))
+
+        point0 = Vector((x, y, 0))
+        point1 = point0 + direction * finger[5]
+        point2 = point1 + direction * finger[6]
+        point3 = point2 + direction * finger[7]
+
+        if name == "thumb":
+            roll = math.radians(60)
+        else:
+            roll = 0
+        side_direction = Vector((-dir_y * flip, dir_x, 0))
+        up = Vector((0, 0, math.cos(roll))) + side_direction * math.sin(roll)
+
+        point1 = point1 + up * 0.004
+        point2 = point2 + up * 0.003
