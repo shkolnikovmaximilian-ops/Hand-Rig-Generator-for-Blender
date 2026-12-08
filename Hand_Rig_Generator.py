@@ -120,3 +120,31 @@ for finger in fingers:
         master.rotation_mode = 'XYZ'
         master.lock_location = (True, True, True)
         master.lock_scale = (True, True, True)
+
+        for data in saved:
+        name = data[0]
+        start = data[1]
+        tip = data[3]
+        up = data[4]
+        amount = data[5]
+
+        switch_name = name + "_switch." + side
+        target_name = name + "_ik_target." + side
+        pole_name = name + "_ik_pole." + side
+
+        switch = obj.pose.bones[switch_name]
+        switch["IK_FK"] = 0.0
+        switch.id_properties_ui("IK_FK").update(min=0.0, max=1.0)
+        switch.lock_location = (True, True, True)
+        switch.lock_rotation = (True, True, True)
+        switch.lock_scale = (True, True, True)
+
+        ik = obj.pose.bones[name + "_ik_03." + side].constraints.new('IK')
+        ik.name = "IK"
+        ik.target = obj
+        ik.subtarget = target_name
+        ik.pole_target = obj
+        ik.pole_subtarget = pole_name
+        ik.chain_count = 3
+
+        
