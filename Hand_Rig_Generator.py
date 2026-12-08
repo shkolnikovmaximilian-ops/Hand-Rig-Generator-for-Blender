@@ -48,3 +48,9 @@ def make_hand(side):
     ik_coll = arm.collections.new("IK")
     mch_coll = arm.collections.new("MCH")
     def_coll = arm.collections.new("DEF")
+
+    z_up = Vector((0, 0, 1))
+    hand = make_bone(arm, "hand." + side, Vector((0, 0, 0)), Vector((0, 0.09, 0)), None, ctrl_coll, z_up)
+    hand.use_deform = True
+
+    saved = []
